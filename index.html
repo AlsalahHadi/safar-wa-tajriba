@@ -121,7 +121,7 @@ header:not(.sc){background:transparent;border-bottom-color:transparent}
 .btn.o:hover{border-color:var(--ac);color:var(--ac)}
 
 #es .bgc{padding:24px;display:grid;gap:18px;margin-top:24px}
-.bgi{position:relative;margin-top:6px}.bgi input{font-size:1.5rem;font-weight:800;padding:12px 56px 12px 14px;text-align:start}
+.bgi{position:relative;margin-top:6px}.bgi input{font-size:1.5rem;font-weight:800;padding:12px 14px 12px 56px}
 .bgu{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ac);pointer-events:none}
 .bgq{display:flex;flex-wrap:wrap;gap:8px}
 .bgq button{border:1px solid var(--ln);background:none;color:var(--ink);border-radius:99px;padding:6px 16px;font:600 .9rem Cairo,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
@@ -155,7 +155,7 @@ header:not(.sc){background:transparent;border-bottom-color:transparent}
 <section id="bd"><div class="w"><h2>منشئ الرحلة</h2><p class="mu">أجب عن ثلاثة أسئلة واحصل على برنامج يومي مع تقدير للميزانية.</p><div class="card" id="bw" style="padding:24px;margin-top:24px"></div></div></section>
 <section id="es"><div class="w"><h2>الميزانية</h2><p class="mu">أدخل المبلغ الذي في بالك وعدد المسافرين، ونقترح عليك رحلات مناسبة: أطول بفندق أبسط، أو أقصر بفندق راقٍ.</p>
 <div class="card bgc">
-<label for="bgv">ميزانيتك الإجمالية لكل المسافرين<div class="bgi"><input id="bgv" type="text" inputmode="numeric" placeholder="مثال: 30000" autocomplete="off" dir="ltr" style="text-align:start"><span class="bgu" id="bgu"></span></div></label>
+<label for="bgv">ميزانيتك الإجمالية لكل المسافرين<div class="bgi"><input id="bgv" type="text" inputmode="numeric" placeholder="مثال: 30000" autocomplete="off" dir="rtl" style="text-align:right"><span class="bgu" id="bgu"></span></div></label>
 <div class="bgq" id="bgq" role="group" aria-label="مبالغ سريعة"></div>
 <div><label id="ql">عدد المسافرين</label><div class="gc" role="group" aria-labelledby="ql" style="max-width:220px"><button data-a="q-" aria-label="أقل">−</button><output id="qo">2</output><button data-a="q+" aria-label="أكثر">+</button></div></div>
 </div>

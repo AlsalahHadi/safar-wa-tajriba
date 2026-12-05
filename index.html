@@ -631,7 +631,7 @@ function bopts(B,n){const out={};S.qo=[];
  return out}
 function bcard(o,n){const hn=TR[o.si][0];return `<article class="card bgk"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h4>${o.dst}</h4>${o.tag?`<span class="chip" style="font-size:.75rem;padding:2px 10px;white-space:nowrap">${o.tag}</span>`:""}</div><div class="mu">${dl(o.d)} · ${nl(o.d-1)} · فندق ${hn}</div><div><div class="bgt">${fmt(o.c.tot)}</div><span class="mu">${fmt(o.c.tot/n)} للشخص</span></div>
 <dl><dt>الطيران</dt><dd>${fmt(o.c.fl)}</dd><dt>الفندق (${o.c.rm} ${o.c.rm>2?"غرف":o.c.rm==2?"غرفتان":"غرفة"})</dt><dd>${fmt(o.c.ho)}</dd><dt>الطعام والمواصلات والأنشطة</dt><dd>${fmt(o.c.fd)}</dd><dt>يتبقى من ميزانيتك</dt><dd>${fmt(Math.max(0,o.left))}</dd></dl>
-<div class="bgb">${o.pk?`<button class="btn o" data-k="${o.pk.id}">الباقة الجاهزة</button>`:""}<button class="btn" data-a="qr" data-v="${o.i}">اطلب هذا الخيار</button></div></article>`}
+<div class="bgb"><button class="btn" data-a="qr" data-v="${o.i}">اطلب هذا الخيار</button></div></article>`}
 const bv=()=>{const e=$("#bgv"),t=e.value.replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[^0-9]/g,"");if(e.value!==t)e.value=t;return +t||0};
 function es(){const n=S.q.n,v=bv(),r=$("#bgr");$("#qo").textContent=n;$("#bgu").textContent=RT[S.cur].a;
  if(!(v>0)){r.innerHTML=`<div class="card bge mu">أدخل ميزانيتك أعلاه أو اختر مبلغاً سريعاً لتظهر لك الاقتراحات.</div>`;S.qo=[];return}

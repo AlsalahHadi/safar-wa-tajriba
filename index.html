@@ -148,7 +148,6 @@ header:not(.sc){background:transparent;border-bottom-color:transparent}
 <label>الوجهة<select id="fd"></select></label>
 <label>تاريخ المغادرة<input type="date" id="fdt"></label>
 <div><label id="gl">عدد المسافرين</label><div class="gc" role="group" aria-labelledby="gl"><button data-a="g-" aria-label="أقل">−</button><output id="go">2</output><button data-a="g+" aria-label="أكثر">+</button></div></div>
-<label>نمط السفر<select id="fs"></select></label>
 <a class="btn o" href="#pk">عرض الباقات</a></div></div></section>
 <section id="pk"><div class="w"><h2>الباقات</h2><p class="mu" id="pn"></p><div class="g" id="pg" style="margin-top:24px"></div></div></section>
 <section id="ed" hidden><div class="w"><h2>حاسبة الدراسة</h2><p class="mu">اختر المعهد والبرنامج والمدة والسكن، ويظهر السعر الكامل مباشرة.</p><div class="two" style="margin-top:24px"><div class="card" id="ec" style="padding:24px;display:grid;gap:14px;align-content:start"></div><div class="card" id="er" style="padding:24px" aria-live="polite"></div></div></div></section>
@@ -588,10 +587,10 @@ const stars=n=>"★".repeat(Math.round(n))+"☆".repeat(5-Math.round(n));
 function setP(id){S.p=id;if(id!="education"){S.lm=id=="honeymoon"?"luxury":id;if(S.b&&S.b.step==3&&S.b.pl)setTimeout(gen,0);}const p=P[id],r=document.documentElement;for(const k in p.v)r.style.setProperty("--"+k,p.v[k]);r.style.setProperty("--r",p.r);r.style.setProperty("--g",p.g||"var(--ac)");r.style.colorScheme=p.cs;
 $("#ps").innerHTML=Object.keys(P).map(k=>`<button role="radio" aria-checked="${k==id}" data-p="${k}">${P[k].n}</button>`).join("");
 $("#hx").innerHTML=`<h1>${p.h}</h1><p class="sub">${p.s}</p><ul class="tags">${p.b.map(x=>`<li>${x}</li>`).join("")}</ul>`;
-S.ti=0;$("#ed").hidden=id!="education";["bd","es"].forEach(i=>{$("#"+i).hidden=id=="education";$('nav a[href="#'+i+'"]').hidden=id=="education";});$("#nved").hidden=id!="education";if(id=="education")S.f.st="education";else if(S.f.st=="education")S.f.st="any";$("#fs").innerHTML=`<option value="any">أي نمط</option>`+Object.keys(P).filter(k=>k!="education"||id=="education").map(k=>`<option value="${k}">${P[k].n}</option>`).join("");$("#fs").value=S.f.st;const hm=id=="honeymoon";$("#gl").parentElement.hidden=hm;$("#ql").parentElement.hidden=hm;if(hm){S.f.g=2;$("#go").textContent=2;if(S.q)S.q.n=2}pk();tm();if(S.q)es();}
+S.ti=0;$("#ed").hidden=id!="education";["bd","es"].forEach(i=>{$("#"+i).hidden=id=="education";$('nav a[href="#'+i+'"]').hidden=id=="education";});$("#nved").hidden=id!="education";S.f.st=id;const hm=id=="honeymoon";$("#gl").parentElement.hidden=hm;$("#ql").parentElement.hidden=hm;if(hm){S.f.g=2;$("#go").textContent=2;if(S.q)S.q.n=2}pk();tm();if(S.q)es();}
 function pk(){const f=S.f,l=K.filter(x=>(!f.d||x.d==f.d)&&(f.st=="any"||x.s==f.st)&&(x.s!="education"||S.p=="education"));
 $("#pn").textContent=`${l.length} نتيجة لعدد ${f.g} مسافر${f.dt?` ابتداءً من ${f.dt}`:""}. الأسعار للشخص الواحد.`;
-$("#pg").innerHTML=l.length?l.map(x=>`<article class="card pc${x.s==S.p?" me":""}"><div class="im">${IMG[x.d]}<span>${P[x.s].n} · ${x.d}</span></div><div class="bd"><h3>${x.t}</h3>${x.e?`<div class="mu">${x.sub}</div>`:`<div>${x.rt?`<span style="color:var(--ac)" aria-label="${x.rt} من 5">${stars(x.rt)}</span> ${x.rt} <span class="mu">· ${x.n} أيام</span>`:`<span class="mu">${x.n} أيام</span>`}</div>`}<ul class="am">${x.a.map(a=>`<li>${a}</li>`).join("")}</ul><div class="ft"><span class="pr">${x.e0?f2(tot(x.e0)):fmt(x.u)}</span><button class="btn o" data-k="${x.id}">معاينة</button></div></div></article>`).join(""):`<p class="mu">لا توجد باقات مطابقة بعد. جرّب «أي مكان» أو «أي نمط».</p>`;}
+$("#pg").innerHTML=l.length?l.map(x=>`<article class="card pc${x.s==S.p?" me":""}"><div class="im">${IMG[x.d]}<span>${P[x.s].n} · ${x.d}</span></div><div class="bd"><h3>${x.t}</h3>${x.e?`<div class="mu">${x.sub}</div>`:`<div>${x.rt?`<span style="color:var(--ac)" aria-label="${x.rt} من 5">${stars(x.rt)}</span> ${x.rt} <span class="mu">· ${x.n} أيام</span>`:`<span class="mu">${x.n} أيام</span>`}</div>`}<ul class="am">${x.a.map(a=>`<li>${a}</li>`).join("")}</ul><div class="ft"><span class="pr">${x.e0?f2(tot(x.e0)):fmt(x.u)}</span><button class="btn o" data-k="${x.id}">معاينة</button></div></div></article>`).join(""):`<p class="mu">لا توجد باقات لهذه الوجهة ضمن نمط «${P[S.p].n}». جرّب «أي مكان» أو اختر نمطاً آخر من الأعلى.</p>`;}
 function md(id){const x=K.find(k=>k.id==id),m=$("#md");S.pk=x;m.style.maxWidth="440px";if(x.e)return mde(x,m);
 m.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px"><h3>${x.t}</h3><button class="btn o" data-a="mc" aria-label="إغلاق">✕</button></div><div class="im">${IMG[x.d]}</div><p class="mu">${x.b}</p><ul class="am" style="margin:12px 0">${x.a.map(a=>`<li>✓ ${a}</li>`).join("")}</ul><div class="ft"><span class="pr">${fmt(x.u)}</span><button class="btn" data-a="mo">استفسر عن هذه الرحلة</button></div>`;m.showModal();}
 function bw(){const b=S.b,sn=["الوجهة","الوتيرة","الأنشطة","البرنامج"];
@@ -673,10 +672,9 @@ const ok=[er(f.n,f.n.value.trim().length<2?"أدخل اسمك الكامل.":"")
 const msg=`مرحباً سفر وتجربة،\nأرغب في الاستفسار عن رحلة:\nالاسم: ${f.n.value}\nالبريد: ${f.e.value}\nتاريخ السفر: ${f.d.value}\nعدد المسافرين: ${f.t.value}\nطريقة التواصل: ${f.c.value}\nملاحظات: ${f.m.value||"-"}`;
 const u=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;window.open(u,"_blank","noopener");
 $("#df").innerHTML=`<div style="text-align:center;margin-top:40px" role="status"><div style="font-size:3rem;color:var(--ac)">✓</div><h3>تم إرسال الاستفسار</h3><p class="mu">شكراً ${f.n.value.split(" ")[0]}. فتحنا واتساب برسالة استفسارك؛ وإن لم يُفتح استخدم الزر أدناه.</p><a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">فتح واتساب</a></div>`;});
-$("#fd").addEventListener("change",e=>{S.f.d=e.target.value;pk();});$("#fdt").addEventListener("change",e=>{S.f.dt=e.target.value;pk();});$("#fs").addEventListener("change",e=>{S.f.st=e.target.value;pk();});
+$("#fd").addEventListener("change",e=>{S.f.d=e.target.value;pk();});$("#fdt").addEventListener("change",e=>{S.f.dt=e.target.value;pk();});
 $("#bgv").addEventListener("input",es);
 $("#fd").innerHTML=`<option value="">أي مكان</option>`+D.map(d=>`<option>${d}</option>`).join("");
-$("#fs").innerHTML=`<option value="any">أي نمط</option>`+Object.keys(P).map(k=>`<option value="${k}">${P[k].n}</option>`).join("");
 S.e=ne("bri");setP("luxury");bw();ea();ec();er();
 
 /* ===== dynamic layer ===== */

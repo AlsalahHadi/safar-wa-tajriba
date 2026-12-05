@@ -727,7 +727,7 @@ addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(onS)},{passive:tr
 (function(){
  var h=document.querySelector(".hero");if(!h||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  var light={budget:1,family:1,education:1},items={};
- ["luxury","budget","family","corporate","education"].forEach(function(k){
+ ["luxury","honeymoon","budget","family","corporate","education"].forEach(function(k){
   var d=document.createElement("div");d.className="hv"+(light[k]?" ec":"");d.setAttribute("aria-hidden","true");
   var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="none";
   d.appendChild(v);h.insertBefore(d,h.firstChild);items[k]={d:d,v:v}});
